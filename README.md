@@ -1,31 +1,46 @@
-# Desafío  Condiciones 
+# 🔀 Desafío Condiciones
 
-Este repositorio contiene la resolución del **Desafío 2**, enfocado en validar conocimientos de manipulación del DOM mediante JavaScript, control de flujos con estructuras condicionales (`if`, `else if`, `else`), operaciones aritméticas y operadores lógicos.
+Tres ejercicios interactivos sobre condicionales (`if`, `else if`, `else`), operadores lógicos y manipulación del DOM. En cada uno se ve el **código real** que se está ejecutando.
 
-## 🌐 Deploy del Proyecto
-Puedes revisar y probar el comportamiento de los ejercicios en vivo directamente desde el siguiente enlace:
-👉 **(https://wilkenymontero01-hash.github.io/Desafio-condiciones/)**
+👉 **Ver en vivo:** https://wilkenymontero01-hash.github.io/Desafio-condiciones/
 
----
+## ✨ Qué incluye
 
-## 🛠️ Contenido del Desafío
+- **Parte 1 · Borde de imagen**: al hacer click se alterna un borde rojo de 2 px.
+- **Parte 2 · Contador de stickers**: hasta 10 en total; muestra «Llevas X stickers» o «Llevas demasiados stickers», con medidor visual.
+- **Parte 3 · Password**: tres menús del 1 al 9; las combinaciones `911` y `714` son válidas, cualquier otra es incorrecta.
+- Pestañas accesibles (teclado y `aria`) con enlaces directos: `#borde`, `#stickers`, `#password`.
+- El código que se muestra viene de `Function.prototype.toString()`, así que nunca se desactualiza.
 
-### 1. Parte 1: Borde de Imagen
-* **Requerimiento:** Al hacer click sobre una imagen única, se le añade un borde rojo de 2px. Al hacer click nuevamente, el borde se remueve.
-* **Archivos:** `index1.html`, `script1.js`
+## 🛠️ Tecnologías
 
-### 2. Parte 2: Contador de Stickers
-* **Requerimiento:** Permite ingresar cantidades para 3 tipos de stickers. Al verificar, si la suma total es menor o igual a 10 muestra el resultado (`Llevas X stickers`). Si excede el límite de 10, muestra una alerta dinámica (`Llevas demasiados stickers`).
-* **Archivos:** `index2.html`, `script2.js`
+HTML5 · CSS3 · JavaScript (módulos ES, DOM, eventos, template strings)
 
-### 3. Parte 3: Verificación de Password
-* **Requerimiento:** Una interfaz con 3 menús desplegables (`<select>`) con dígitos del 1 al 9. Evalúa combinaciones específicas al presionar el botón "Ingresar":
-  * Combinación `911` -> Muestra "password 1 correcto"
-  * Combinación `714` -> Muestra "password 2 es correcto"
-  * Cualquier otra combinación -> Muestra "password incorrecto"
-* **Archivos:** `index3.html`, `script3.js`
+Sin frameworks ni dependencias externas: se abre directamente desde GitHub Pages.
 
----
+## 📂 Estructura
 
+```text
+index.html
+index1.html · index2.html · index3.html   # redirigen a cada pestaña
+assets/
+├── css/style.css
+├── img/*.webp
+└── js/
+    ├── app.js        # interfaz y eventos
+    ├── logica.js     # las funciones con las condiciones
+    └── resaltar.js   # muestra el código con colores
+```
 
+## ▶️ Probarlo en tu computador
 
+Como usa módulos de JavaScript, ábrelo con un servidor local (no con doble click):
+
+```bash
+python3 -m http.server 8000
+# luego entra a http://localhost:8000
+```
+
+## 👩‍💻 Autora
+
+**Wilkeny Montero** · [GitHub](https://github.com/wilkenymontero01-hash) · [LinkedIn](https://www.linkedin.com/in/wilkeny-montero-per%C3%A9z-9281b6388)

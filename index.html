@@ -1,42 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desafío Condiciones</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <style>
-        .menu-links {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 25px;
-        }
-        .btn-menu {
-            display: block;
-            text-decoration: none;
-            padding: 15px;
-            background-color: #2c3e50;
-            color: white;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background-color 0.2s;
-        }
-        .btn-menu:hover {
-            background-color: #34495e;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío Condiciones | Wilkeny Montero</title>
+  <meta name="description" content="Tres ejercicios interactivos de JavaScript sobre condicionales (if, else if, else), operadores lógicos y manipulación del DOM, con el código real a la vista.">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <div class="contenedor-desafio">
-        <h2>Desafío Condiciones </h2>
-        <p>Selecciona uno de los siguientes ejercicios para revisar su funcionamiento:</p>
-        
-        <div class="menu-links">
-            <a class="btn-menu" href="index1.html">Parte 1: Modificación de Borde de Imagen</a>
-            <a class="btn-menu" href="index2.html">Parte 2: Tienda / Contador de Stickers</a>
-            <a class="btn-menu" href="index3.html">Parte 3: Verificación de Password</a>
-        </div>
+  <header class="cab">
+    <div class="wrap cab-in">
+      <p class="eyebrow">Desafío 2 · JavaScript</p>
+      <h1>Condiciones <em>en acción</em></h1>
+      <p class="lead">Tres ejercicios sobre <code>if</code>, <code>else if</code>, <code>else</code>, operadores lógicos y manipulación del DOM. A la derecha de cada demo ves el código real que se está ejecutando.</p>
+      <ul class="conceptos" aria-label="Conceptos practicados"><li>if / else if / else</li><li>Operadores lógicos</li><li>DOM y eventos</li><li>Template strings</li></ul>
     </div>
+  </header>
+
+  <nav class="tabs" aria-label="Ejercicios">
+    <div class="wrap tabs-in" role="tablist">
+      <button role="tab" id="tab-borde" aria-controls="p-borde" aria-selected="true"><b>1</b> Borde de imagen</button>
+      <button role="tab" id="tab-stickers" aria-controls="p-stickers" aria-selected="false" tabindex="-1"><b>2</b> Contador de stickers</button>
+      <button role="tab" id="tab-password" aria-controls="p-password" aria-selected="false" tabindex="-1"><b>3</b> Verificación de password</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- PARTE 1 -->
+    <section id="p-borde" class="panel" role="tabpanel" aria-labelledby="tab-borde">
+      <div class="demo card">
+        <h2>Haz click sobre la imagen</h2>
+        <p class="req">Requisito: al hacer click se agrega un borde rojo de 2&nbsp;px; al hacer click otra vez, se quita.</p>
+        <button id="imgBtn" class="img-btn" type="button" aria-pressed="false" aria-label="Alternar borde rojo de la imagen">
+          <img id="imagen-borde" class="img-click" src="assets/img/perfume.webp" alt="Frasco de perfume negro con flores rojas" width="641" height="800">
+        </button>
+        <p class="estado" role="status"><span id="b-estado" class="pill">Borde: apagado</span> <span id="b-clicks" class="peq">0 clicks</span></p>
+      </div>
+      <div class="codigo card"><h3>Código real</h3><pre id="c-borde" tabindex="0" aria-label="Código de la función alternarBorde"></pre></div>
+    </section>
+
+    <!-- PARTE 2 -->
+    <section id="p-stickers" class="panel" role="tabpanel" aria-labelledby="tab-stickers" hidden>
+      <div class="demo card">
+        <h2>Lleva hasta 10 stickers en total</h2>
+        <p class="req">Requisito: si la suma es 10 o menos, muestra «Llevas X stickers». Si se pasa, muestra «Llevas demasiados stickers».</p>
+        <div class="grid-stickers">
+          <div class="card-sticker"><img src="assets/img/github.webp" alt="" width="300" height="279"><b>GitHub</b>
+            <div class="stepper"><button type="button" data-i="0" data-d="-1" aria-label="Quitar un sticker de GitHub">−</button><input id="input1" type="number" min="0" max="99" value="0" aria-label="Cantidad de stickers de GitHub"><button type="button" data-i="0" data-d="1" aria-label="Agregar un sticker de GitHub">+</button></div></div>
+          <div class="card-sticker"><img src="assets/img/slack.webp" alt="" width="300" height="282"><b>Slack</b>
+            <div class="stepper"><button type="button" data-i="1" data-d="-1" aria-label="Quitar un sticker de Slack">−</button><input id="input2" type="number" min="0" max="99" value="0" aria-label="Cantidad de stickers de Slack"><button type="button" data-i="1" data-d="1" aria-label="Agregar un sticker de Slack">+</button></div></div>
+          <div class="card-sticker"><img src="assets/img/git.webp" alt="" width="300" height="286"><b>Git</b>
+            <div class="stepper"><button type="button" data-i="2" data-d="-1" aria-label="Quitar un sticker de Git">−</button><input id="input3" type="number" min="0" max="99" value="0" aria-label="Cantidad de stickers de Git"><button type="button" data-i="2" data-d="1" aria-label="Agregar un sticker de Git">+</button></div></div>
+        </div>
+        <div class="medidor" aria-hidden="true"><div id="barra"></div></div>
+        <p class="peq" id="m-txt">0 de 10 posibles</p>
+        <button id="btn-verificar" class="btn" type="button">Verificar cantidad</button>
+        <p id="resultado-stickers" class="mensaje-alerta" role="status" aria-live="polite">Llevas 0 stickers</p>
+      </div>
+      <div class="codigo card"><h3>Código real</h3><pre id="c-stickers" tabindex="0" aria-label="Código de la función evaluarStickers"></pre></div>
+    </section>
+
+    <!-- PARTE 3 -->
+    <section id="p-password" class="panel" role="tabpanel" aria-labelledby="tab-password" hidden>
+      <div class="demo card">
+        <h2>Ingresa el password</h2>
+        <p class="req">Requisito: tres menús con dígitos del 1 al 9. Hay dos combinaciones válidas; cualquier otra es incorrecta. <b>Pista:</b> las dos contienen un 1.</p>
+        <div id="candado" class="candado" aria-hidden="true">
+          <svg viewBox="0 0 48 56"><path class="arco" d="M14 26V18a10 10 0 0 1 20 0v8"/><rect x="6" y="26" width="36" height="26" rx="6"/><circle cx="24" cy="39" r="3.5"/></svg>
+        </div>
+        <div class="contenedor-selects">
+          <label>Dígito 1<select id="select1"></select></label>
+          <label>Dígito 2<select id="select2"></select></label>
+          <label>Dígito 3<select id="select3"></select></label>
+        </div>
+        <button id="btn-ingresar" class="btn" type="button">Ingresar clave</button>
+        <p id="mensaje-password" class="mensaje-alerta" role="status" aria-live="polite">Elige una combinación</p>
+        <p class="peq" id="intentos">Intentos: 0</p>
+      </div>
+      <div class="codigo card"><h3>Código real</h3><pre id="c-password" tabindex="0" aria-label="Código de la función evaluarPassword"></pre></div>
+    </section>
+  </main>
+
+  <footer class="pie wrap"><span>Hecho por <a href="https://github.com/wilkenymontero01-hash" target="_blank" rel="noopener">Wilkeny Montero</a></span><span>Desafío Latam · HTML · CSS · JavaScript</span></footer>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
